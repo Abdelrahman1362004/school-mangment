@@ -20,7 +20,6 @@ class conect1 {
         }
     }
 
-    // إدراج بيانات
     public function insert(array $post, string $tableName = 'teacher_info'): bool {
         $columns = [];
         $values = [];
@@ -37,7 +36,6 @@ class conect1 {
         return $this->conn->query($query) ? true : false;
     }
 
-    // اختيار كل البيانات
     public function select(string $tableName = 'teacher_info') {
         $s = "SELECT * FROM `$tableName`";
         $rows = $this->conn->query($s);
@@ -48,7 +46,6 @@ class conect1 {
         return [];
     }
 
-    // اختيار صف واحد حسب ID
     public function selectOne(int $id, string $tableName = 'teacher_info') {
         $s = "SELECT * FROM `$tableName` WHERE id = " . intval($id) . " LIMIT 1";
         $row = $this->conn->query($s);
@@ -58,7 +55,6 @@ class conect1 {
         return [];
     }
 
-    // تحديث بيانات صف معين
     public function update(array $post, int $id, string $tableName = 'teacher_info'): bool {
         $fields = [];
         foreach($post as $key => $value){

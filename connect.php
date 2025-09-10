@@ -20,7 +20,7 @@ class connect {
         }
     }
 
-    // إدراج بيانات
+    
     public function insert(array $post, string $tableName = 'user_info'): bool {
         $columns = [];
         $values = [];
@@ -37,7 +37,6 @@ class connect {
         return $this->conn->query($query) ? true : false;
     }
 
-    // اختيار كل البيانات
     public function select(string $tableName = 'user_info') {
         $s = "SELECT * FROM `$tableName`";
         $rows = $this->conn->query($s);
@@ -48,7 +47,6 @@ class connect {
         return [];
     }
 
-    // اختيار سجل واحد
     public function selectOne(int $id, string $tableName = 'user_info') {
         $s = "SELECT * FROM `$tableName` WHERE id = " . intval($id) . " LIMIT 1";
         $row = $this->conn->query($s);
@@ -58,7 +56,6 @@ class connect {
         return [];
     }
 
-    // تحديث
     public function update(array $post, int $id, string $tableName = 'user_info'): bool {
         $fields = [];
         foreach($post as $key => $value){
@@ -70,7 +67,6 @@ class connect {
         return $this->conn->query($s) ? true : false;
     }
 
-    // تسجيل الدخول
     public function login(string $username, string $password) {
         $s = "SELECT * FROM user_info WHERE user_name = '" . 
               $this->conn->real_escape_string($username) . 
@@ -86,7 +82,6 @@ class connect {
         return [];
     }
 
-    // حذف
     public function delete(int $id, string $tableName = 'user_info'): bool {
         $s = "DELETE FROM `$tableName` WHERE id=" . intval($id);
         return $this->conn->query($s) ? true : false;

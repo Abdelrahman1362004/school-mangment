@@ -32,7 +32,6 @@ include_once "./footer.php";
 <div class="container mt-4">
   <div class="row justify-content-center">
     <div class="col-md-8"> 
-      <!-- ✅ السلايدر -->
       <div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2000">
         <div class="carousel-inner">
           <div class="carousel-item active">
@@ -58,7 +57,6 @@ include_once "./footer.php";
   </div>
 </div>
 
-<!-- ✅ الكروت -->
 <div class="container mt-4">
   <div class="row justify-content-center">
 

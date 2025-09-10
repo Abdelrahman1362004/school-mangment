@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['user_name'], $_POST['
         $_SESSION['userName'] = $user['user_name'];
         $_SESSION['id'] = $user['id'];
 
-        // رجوع للصفحة اللي جاي منها أو الهوم
+       
         if (isset($_SESSION['redirect_to'])) {
             $redirect = $_SESSION['redirect_to'];
             unset($_SESSION['redirect_to']);

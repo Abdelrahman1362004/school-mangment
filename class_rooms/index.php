@@ -1,16 +1,16 @@
 <?php
-session_start(); // ✅ أول حاجة
+session_start(); 
 
 include_once "../conect2.php";
 $conect2 = new conect2();
 
-// ✅ الحماية
+
 if (!isset($_SESSION['userName'])) {
     header("Location: /school_mangment/users/login.php");
     exit();
 }
 
-// ✅ تنفيذ الحذف
+
 if (isset($_POST["id"])) {
     if ($conect2->delete("class_room_info", (int)$_POST["id"])) {
         header("Location: index.php?delete=success");
@@ -18,7 +18,6 @@ if (isset($_POST["id"])) {
     }
 }
 
-// ✅ جلب البيانات
 $studentData = $conect2->select("class_room_info");
 
 include_once "../header.php";
@@ -66,7 +65,7 @@ include_once "../header.php";
             <td><?= htmlspecialchars($value['number_of_students']) ?></td>
             <td><?= htmlspecialchars($value['floor']) ?></td>
             
-            <!-- ✅ اسم المستخدم اللي أضاف الطالب -->
+            
             <td>
               <?php 
                 $user = $conect2->selectOne($value['user_id'], 'user_info');
@@ -74,7 +73,7 @@ include_once "../header.php";
               ?>
             </td>
 
-            <!-- ✅ حذف -->
+           
             <td>
               <form method="POST" action="" onsubmit="return confirm('Are you sure to delete this class room?')">
                 <input type="hidden" name="id" value="<?= $value['id'] ?>">
@@ -82,7 +81,7 @@ include_once "../header.php";
               </form>
             </td>
 
-            <!-- ✅ تعديل -->
+            
             <td>
               <a class="btn btn-info btn-sm" href="/school_mangment/class_rooms/edit.php?id=<?= $value['id'] ?>">Edit</a>
             </td>

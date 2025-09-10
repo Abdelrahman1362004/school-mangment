@@ -20,7 +20,6 @@ class conect2 {
         }
     }
 
-    // إدراج بيانات
     public function insert(array $post, string $tableName = 'class_room_info'): bool {
         $columns = [];
         $values = [];
@@ -37,7 +36,6 @@ class conect2 {
         return $this->conn->query($query) ? true : false;
     }
 
-    // اختيار كل البيانات
     public function select(string $tableName = 'class_room_info') {
         $s = "SELECT * FROM `$tableName`";
         $rows = $this->conn->query($s);
@@ -48,7 +46,6 @@ class conect2 {
         return [];
     }
 
-    // اختيار صف واحد حسب ID
     public function selectOne(int $id, string $tableName = 'class_room_info') {
         $s = "SELECT * FROM `$tableName` WHERE id = " . intval($id) . " LIMIT 1";
         $row = $this->conn->query($s);
@@ -58,7 +55,6 @@ class conect2 {
         return [];
     }
 
-    // تحديث بيانات صف معين
     public function update(array $post, int $id, string $tableName = 'class_room_info'): bool {
         $fields = [];
         foreach($post as $key => $value){
@@ -78,7 +74,7 @@ class conect2 {
         return false;
     }
 
-    $stmt->bind_param("i", $id); // i = integer
+    $stmt->bind_param("i", $id); 
     $stmt->execute();
 
     return $stmt->affected_rows > 0;

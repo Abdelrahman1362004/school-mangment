@@ -2,26 +2,25 @@
 include_once "../conect2.php";
 session_start();
 
-// ✅ منع الوصول لغير المسجلين دخول
 if (!isset($_SESSION['userName'])) {
     header('Location: /school_mangment/users/login.php');
     exit();
 }
 
-// ✅ تأمين الاتصال
+
 $conct = new conect2();
 
-// ✅ جلب الـ id والتأكد إنه رقم صحيح
+
 $id = intval($_GET['id'] ?? 0);
 
-// ✅ جلب بيانات الطالب
+
 $class_room = $conct->selectOne($id, 'class_room_info');
 
 if (!$class_room) {
     die("class room not found.");
 }
 
-// ✅ عند إرسال التعديل
+
 if (isset($_POST['class_room_grade'])) {
     $conct->update($_POST, $class_room['id'], 'class_room_info');
     header('Location: /school_mangment/class_rooms/index.php?edit=success');
@@ -56,14 +55,14 @@ include_once "../header.php";
   }
 </style>
 
-<!-- ✅ العنوان -->
+
 <div class="row justify-content-center">
   <div class="col-lg-6">
     <div class="header">Edit class room</div>
   </div>
 </div>
 
-<!-- ✅ الفورم -->
+
 <div class="row justify-content-center">
   <div class="col-lg-6">
     <form method="POST" class="form-box">

@@ -1,8 +1,8 @@
 <?php
-// add.php
-session_start(); // لازم يكون أول سطر
 
-// ✅ الحماية: لو مش عامل لوجين يتوجه للوجين
+session_start(); 
+
+
 if (!isset($_SESSION['userName'])) {
     header('Location: /school_mangment/users/login.php');
     exit;
@@ -10,12 +10,9 @@ if (!isset($_SESSION['userName'])) {
 
 include("../conect2.php");
 
-// إنشاء كائن الاتصال
 $conec = new conect2();
 
-// التحقق من إرسال الفورم
 if (isset($_POST["class_room_grade"])) {
-    // إدراج البيانات في جدول student_info
     if ($conec->insert($_POST, 'class_room_info')) {
         header('Location: /school_mangment/class_rooms/index.php?add=success');
         exit;
@@ -51,7 +48,7 @@ include_once "../header.php";
       <input type="text" name="floor" class="form-control" id="floor" required>
   </div>
 
-  <!-- ✅ حقل user_id -->
+ 
   <input type="hidden" name="user_id" value="<?= $_SESSION['id'] ?>">
 
   <button type="submit" class="btn btn-primary w-100">Add Class Room</button>

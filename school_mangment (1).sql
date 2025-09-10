@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Sep 10, 2025 at 01:18 PM
+-- Generation Time: Sep 10, 2025 at 02:36 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -42,9 +42,7 @@ CREATE TABLE `class_room_info` (
 INSERT INTO `class_room_info` (`id`, `class_room_grade`, `number_of_students`, `floor`, `user_id`) VALUES
 (1, 'Grade one', 30, 1, 6),
 (2, 'Grade two', 35, 1, 6),
-(3, 'Grade five', 40, 4, 6),
-(7, '', 0, 0, 0),
-(8, '', 0, 0, 0);
+(3, 'Grade five', 40, 4, 6);
 
 -- --------------------------------------------------------
 
@@ -122,7 +120,6 @@ CREATE TABLE `user_info` (
 INSERT INTO `user_info` (`id`, `user_name`, `email`, `password`, `user_id`) VALUES
 (1, 'klmnb', 'sjddh@gmail.comllll', '21313', 0),
 (3, 'gfbhre', 'cdet@gmail.com', '12345678', 0),
-(5, 'klmnb', 'cdet@gmail.vom77', '21313', 0),
 (6, 'abdelrahman ayman', 'a@gmail.com', '12345678', 0),
 (7, 'abdelrahman ayman', 'rr@mns', '12345678', 0),
 (8, 'abdelrahman ayman', 'cdet@gmail.vom', '12345678', 0);
